@@ -1,0 +1,20 @@
+python-telegram-bot
+python-dotenv
+openai
+
+# LangGraph agent stack
+langgraph
+langgraph-checkpoint-postgres
+langchain-core
+langchain-deepseek
+
+# Storage
+redis
+sqlalchemy
+psycopg2-binary
+psycopg[binary]
+psycopg-pool
+
+httpx
+apscheduler
+pytz

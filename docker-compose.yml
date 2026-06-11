@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # 1 Telegram bot 
+  bot:
+    build: .
+    container_name: Notex_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - ./src:/app/src
+    command: python src/main.py
+
+
+  # PostgreSQL
+  postgres:
+    image: postgres:15-alpine
+    container_name: NoteX_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: notex_user
+      POSTGRES_PASSWORD: notex_password
+      POSTGRES_DB: notex_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5999:5432"
+
+
+  # 3. Redis
+  redis:
+    image: redis:7-alpine
+    container_name: NoteX_redis
+    restart: unless-stopped
+    ports:
+      - "6999:6379"
+
+volumes:
+  postgres_data:
